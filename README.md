@@ -94,7 +94,7 @@ If the keys are missing, the app shows a "Supabase is not configured" screen ins
 lib/
   main.dart                      entry point, Supabase initialisation
   app.dart                       MaterialApp, Material 3 theme
-  config/app_config.dart         reads SUPABASE_URL / SUPABASE_ANON_KEY (--dart-define)
+  config/app_config.dart         reads SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY (--dart-define)
   auth/                          AuthRepository interface, Supabase implementation, validators, models
   screens/                       welcome, register, login, signed-in placeholder, auth gate, config error
   widgets/auth_layout.dart       shared page layout
