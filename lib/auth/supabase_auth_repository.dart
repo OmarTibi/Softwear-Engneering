@@ -88,7 +88,7 @@ class SupabaseAuthRepository implements AuthRepository {
       if (user == null) {
         throw const AuthFailure('Sign in failed. Please try again.');
       }
-      return _withProfile(user);
+      return await _withProfile(user);
     } on supa.AuthException catch (error) {
       throw AuthFailure(_friendlyMessage(error.message));
     } on AuthFailure {
