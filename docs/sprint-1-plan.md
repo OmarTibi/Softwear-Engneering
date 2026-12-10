@@ -879,11 +879,12 @@ already been implemented.
                           are not verified by these PDFs   
   --------------------------------------------------------------------------------
 
-## 19. Open Decisions Before Final Submission
+## 19. Week 3 Evidence and Open Decisions
+
+The [Bookin project board](https://github.com/users/OmarTibi/projects/1) contains 5 Sprint 1 cards and 17 Backlog cards. The [board screenshot](project-board-screenshot.png) records this setup.
 
 - Confirm Sprint start and end dates and check-in times with the team.
 - Confirm implementation details for the profile and access policies as needed.
-- Capture the current GitHub Project board screenshot for Week 3.
 - Record test results and measured coverage after running the tests.
 - Complete Week 5 pipeline validation, README notes, and green-run evidence.
 
