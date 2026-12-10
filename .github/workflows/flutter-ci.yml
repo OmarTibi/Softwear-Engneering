@@ -1,0 +1,70 @@
+name: Flutter CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint (format + analyze)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: Static analysis
+        run: flutter analyze --no-fatal-infos
+
+  test:
+    name: Test (coverage)
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Run tests with coverage
+        run: flutter test --coverage
+      - name: Check coverage threshold (70%)
+        run: |
+          awk -F: '/^LF:/{lf+=$2} /^LH:/{lh+=$2} END{
+            if (lf == 0) { print "No coverage data found"; exit 1 }
+            pct = lh * 100 / lf
+            printf "Line coverage: %.1f%% (%d of %d lines)\n", pct, lh, lf
+            if (pct < 70) { print "Coverage is below 70%"; exit 1 }
+          }' coverage/lcov.info
+
+  build:
+    name: Build (debug APK)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: flutter pub get
+      - name: Generate Android platform files if they are not committed
+        run: |
+          if [ ! -d android ]; then
+            flutter create --project-name bookin --org com.bookin --platforms=android .
+          fi
+      - name: Build debug APK
+        run: flutter build apk --debug
