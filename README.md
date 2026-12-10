@@ -48,15 +48,17 @@ user can never reach protected content.
 3. **Optional but easiest for development:** in Supabase open *Authentication > Providers > Email* and turn off
    *Confirm email*. The app also works with confirmation on: it then asks the user to confirm the email and sign in.
 
-4. **Add your Supabase keys.** In Supabase open *Project Settings > API* and copy the *Project URL* and the
-   *anon public* key. Then:
+4. **Use the Bookin Supabase client configuration.** The tracked `env.example.json` contains this project's URL and client-safe Publishable Key. Copy it to your local ignored file:
 
    ```bash
    cp env.example.json env.json      # Windows PowerShell: Copy-Item env.example.json env.json
    ```
 
-   Edit `env.json` and fill in `SUPABASE_URL` and `SUPABASE_ANON_KEY`. `env.json` is git-ignored: **never commit it**,
-   and never use the `service_role` key in the app.
+   The app reads `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` using
+   `--dart-define-from-file=env.json`. The Publishable Key is intended for client apps;
+   it is not a database authorization policy. Keep Row Level Security (RLS) enabled and
+   review policies before storing real user data. The local `env.json` is git-ignored.
+   **Never put a Supabase Secret/service_role key in Flutter or commit one to GitHub.**
 
 5. **Install packages and check the code:**
 
@@ -133,4 +135,5 @@ For a **release** Android build, add `<uses-permission android:name="android.per
 ## Git workflow
 
 GitHub Flow: keep `main` stable, one short feature branch per story (`feature/us-01-registration`, ...), pull request,
-at least one review, then merge. Never commit `env.json` or any key.
+at least one review, then merge. Never commit `env.json` or any Supabase Secret/service_role key. The Publishable Key in
+`env.example.json` is a client key; it must be paired with correctly configured RLS and database policies.
