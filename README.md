@@ -9,7 +9,7 @@ This repository state is **Sprint 1: account access** (Software Engineering, Sec
 | US-01 Create account | Registration as **Customer** or **Provider**, validation, duplicate-email handling, linked `profiles` row |
 | US-02 Sign in | Email + password sign-in, clear errors, session restore, account type shown on the placeholder screen |
 | US-03 Sign out | Sign Out button ends the session and returns to the welcome screen |
-| EN-02 CI | `.github/workflows/flutter-ci.yml` (lint, test, build). [Verified in run #2](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48564926172) |
+| EN-02 CI | `.github/workflows/flutter-ci.yml` (lint, test, build). [Verified in latest successful run #5](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48587381968) |
 
 Not in Sprint 1: password reset (US-04), listings, search, reservations, provider tools, favorites, notifications.
 
@@ -123,7 +123,7 @@ Project target: at least 70% coverage (Proposal, Section 9).
 
 The workflow requires no custom GitHub Actions secrets. Tests use an in-memory auth repository and the debug build compiles without connecting to Supabase. Keep local Supabase settings in the ignored `env.json`.
 
-[Successful run #2](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48564926172) on `main` passed all three jobs and recorded **89.1% line coverage**. See the [run evidence](docs/flutter-ci-run-2.md) and [GitHub Actions screenshot](docs/flutter-ci-run-2.png).
+[Latest successful run #5](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48587381968) on `main` passed all three jobs and recorded **89.1% line coverage (254 of 285 lines)**. See the [CI evidence](docs/flutter-ci-run-2.md) and the saved [GitHub Actions screenshot](docs/flutter-ci-run-2.png) (initial green run #2).
 
 ## Release note
 
