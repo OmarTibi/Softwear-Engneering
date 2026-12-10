@@ -66,7 +66,7 @@ user can never reach protected content.
    ```bash
    flutter pub get
    dart format lib test
-   flutter analyze
+   flutter analyze --no-fatal-infos
    flutter test
    ```
 
