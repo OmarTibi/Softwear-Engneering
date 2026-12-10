@@ -29,7 +29,7 @@
 Sprint 1 establishes the technical foundation for Bookin and delivers
 the first authenticated user journey. The planned increment covers
 project setup, customer/provider account registration, sign-in,
-sign-out, and a minimal authenticated landing/dashboard shell.
+sign-out, and initial GitHub Actions workflow setup (EN-02).
 
 This revision keeps the original two-week plan and 20-hour team effort,
 but corrects its alignment with the approved Bookin Project Proposal and
@@ -65,8 +65,8 @@ requests.
 **By the end of Sprint 1, the team will have a runnable Flutter project
 connected to Supabase/PostgreSQL and a working first account-access
 flow: a visitor can register as a Customer or Provider, a registered
-user can sign in and sign out, and an authenticated user can reach a
-minimal landing/dashboard screen that displays the account type.**
+user can sign in and securely sign out.** A simple authenticated placeholder
+route may support sign-in. The standalone dashboard is deferred.
 
 The goal is intentionally limited to the project foundation and
 authentication. Listing discovery, search, reservations, provider
@@ -82,8 +82,7 @@ sprints according to the Project Proposal roadmap.
 -   Supabase Auth registration, sign-in, sign-out, and session handling.
 -   A Customer/Provider account-type value associated with the
     authenticated account.
--   A minimal authenticated dashboard/landing shell and protected
-    navigation.
+-   Basic protected navigation and initial GitHub Actions CI workflow setup.
 -   README setup instructions, GitHub collaboration workflow, and
     focused tests.
 
@@ -145,8 +144,7 @@ Section 6 and Section 7.
   Testing                 Flutter Test + manual   Automated tests and
                           testing                 user-flow verification
 
-  CI/CD                   GitHub Actions          Automated checks; exact
-                          (planned)               workflow to be defined
+  CI/CD                   GitHub Actions          Initial workflow (EN-02)
   -----------------------------------------------------------------------
 
 **Architecture:** Flutter client → Supabase services (Supabase Auth and
@@ -224,56 +222,20 @@ integration.
   Calculated capacity                     4 × 2 × 3 × 0.8 = 19.2 hours
   Rounded planning capacity                     Approximately 20 hours
   Planned effort                                              20 hours
-  Planned story points                                       13 points
+  Planned story points                                       12 points
 
-The Week 3 course material uses approximately 1.5 hours per story point
-and demonstrates a 13-point Sprint 1 example. It also recommends a more
-conservative 10--12-point target for a first sprint. Therefore, 13
-points is within the course example/capacity range but should be
-confirmed through team Planning Poker. If the team cannot commit
-confidently, defer the optional dashboard shell (EN-02, 2 points),
-leaving 11 points.
-
-Story-point values below are planning estimates, not measured
-implementation effort. The team should confirm them through the
-estimation process described in Week 3.
+The 12-point commitment comprises the five issues in [Sprint 1 milestone](https://github.com/OmarTibi/Softwear-Engneering/milestone/1).
 
 ## 6. Selected Sprint Backlog
 
-**Important mapping rule:** Project Setup and the dashboard shell are
-retained from the original Sprint 1 plan and the Week 3 planning
-example, but neither is one of the 20 numbered Product Backlog user
-stories. They are therefore labelled as Sprint Enablers (EN), not as
-invented US IDs.
-
-  ------------------------------------------------------------------------------------
-  ID          Item            Type         Priority               Points Owner / lead
-  ----------- --------------- ------------ -------------- -------------- -------------
-  EN-01       Project Setup & Technical    Must for                    2 Whole Team
-              Configuration   enabler      Sprint                        
-                                           foundation                    
-
-  US-01       Create a Bookin Product      Must                        5 Mahmoud
-              account         Backlog                                    (Flutter
-                              story                                      lead), Khalil
-                                                                         (Supabase),
-                                                                         Omar (PO)
-
-  US-02       Sign in         Product      Must                        3 Mahmoud (UI),
-                              Backlog                                    Khalil
-                              story                                      (Supabase)
-
-  US-03       Sign out        Product      Must                        1 Mahmoud (UI),
-                              Backlog                                    Khalil
-                              story                                      (Supabase)
-
-  EN-02       Minimal         Supporting   Conditional                 2 Mahmoud (UI),
-              authenticated   enabler      --- PO                        Omar (PO),
-              dashboard shell              confirmation                  Khalil (role
-                                                                         data)
-
-  **Total**                                                       **13** 
-  ------------------------------------------------------------------------------------
+| ID | Item | Type | Priority | Points | Owner / lead |
+| --- | --- | --- | --- | ---: | --- |
+| EN-01 | [Project Setup & Configuration](https://github.com/OmarTibi/Softwear-Engneering/issues/1) | Technical enabler | Must for Sprint foundation | 2 | Whole Team |
+| US-01 | [Create a Bookin Account](https://github.com/OmarTibi/Softwear-Engneering/issues/2) | Product Backlog story | Must | 5 | Mahmoud, Khalil, Omar |
+| US-02 | [Sign In](https://github.com/OmarTibi/Softwear-Engneering/issues/3) | Product Backlog story | Must | 3 | Mahmoud, Khalil |
+| US-03 | [Sign Out](https://github.com/OmarTibi/Softwear-Engneering/issues/4) | Product Backlog story | Must | 1 | Mahmoud, Khalil |
+| EN-02 | [Initial GitHub Actions CI Workflow](https://github.com/OmarTibi/Softwear-Engneering/issues/5) | Technical enabler | Supporting / Week 5 follow-up | 1 | Omar |
+| | **Total** | | | **12** | |
 
 ### 6.1 EN-01 --- Project Setup & Configuration (2 points)
 
@@ -315,15 +277,7 @@ begin development consistently.
 **Product Backlog reference:** US-01, Account access, Must, no
 dependency.
 
-**Backlog refinement proposed for Product Owner approval:** The current
-Product Backlog labels US-01 as Customer, while the Project Proposal and
-original Sprint 1 plan require both Customer and Provider account types.
-Before implementation, confirm whether US-01 should explicitly say
-"Customer or Provider" and update the Product Backlog if approved.
-
-**Proposed story wording:** As a visitor, I want to create a Bookin
-account and select whether I am a Customer or Provider, so that I can
-access the platform according to my account type.
+The Product Backlog wording is recorded in US-01. Sprint 1 implementation covers both Customer and Provider account types.
 
 **Tasks**
 
@@ -412,45 +366,20 @@ US-02.
 1.  Given a user is signed in, when they choose Sign Out, then the
     Supabase Auth session ends.
 2.  After sign-out, the user returns to the sign-in or welcome screen.
-3.  Given a signed-out user attempts to open a protected dashboard
+3.  Given a signed-out user attempts to open a protected route
     route, when access is requested, then access is blocked and the user
     is directed to sign in.
 
-### 6.5 EN-02 --- Minimal Authenticated Dashboard Shell (2 points; conditional)
+### 6.5 EN-02 — Initial GitHub Actions CI Workflow (1 point)
 
-**Classification:** Supporting Sprint enabler retained from the original
-Sprint 1 plan and the Week 3 course example. It is not a numbered story
-in the current Bookin Product Backlog. Keep it only if the Product Owner
-confirms it supports the Sprint Goal; otherwise defer it and reduce the
-Sprint commitment to 11 points.
+**Status:** Under Construction.
 
-**Tasks**
+- [ ] Prepare `.github/workflows/flutter-ci.yml` for pushes and pull requests.
+- [ ] Start the Flutter/Dart lint, test, and build workflow.
 
--   [ ] Create a minimal authenticated landing screen and navigation
-    placeholder --- Mahmoud.
--   [ ] Display the basic account information and account type --- Omar
-    with Khalil supplying role data.
--   [ ] Connect the landing screen to successful sign-in and sign-out
-    state --- Mahmoud and Khalil.
--   [ ] Test Customer and Provider role display and unauthenticated
-    access --- Whole Team.
-
-**Acceptance criteria**
-
-1.  Given sign-in succeeds, when authentication is complete, then the
-    user reaches the minimal authenticated landing screen.
-2.  Given an authenticated user opens the screen, then basic account
-    information and the account type are visible.
-3.  Given the account type is Customer, then the screen identifies the
-    user as Customer.
-4.  Given the account type is Provider, then the screen identifies the
-    user as Provider.
-5.  Given an unauthenticated visitor requests the protected screen, then
-    the app blocks access and directs the visitor to sign in.
-
-**Scope limit:** This is only an authenticated landing/dashboard shell.
-It does not include listing browsing, search, reservations, or provider
-service management.
+Complete the job ordering, dependency caching, automated coverage checks,
+README pipeline notes, and evidence collection in Week 5. Record the latest
+green run and add screenshots in `/docs` after validation.
 
 ## 7. Task Assignments and Estimated Hours
 
@@ -472,9 +401,7 @@ Project Proposal.
   overview, setup notes, and     
   architecture summary           
 
-  Implement the account-type                                            1
-  label/display binding on the   
-  dashboard with Mahmoud         
+  Begin the initial GitHub Actions workflow                           1
 
   Support registration                                                  1
   integration and                
@@ -530,9 +457,7 @@ Project Proposal.
   and authentication navigation  
   states                         
 
-  Build the minimal                                                     1
-  authenticated                  
-  landing/dashboard shell        
+  Verify protected navigation and authentication UI                   1
 
   **Total**                                                         **5**
   -----------------------------------------------------------------------
@@ -597,7 +522,7 @@ reviewed pull requests:
     -   `feature/us-01-registration`
     -   `feature/us-02-sign-in`
     -   `feature/us-03-sign-out`
-    -   `feature/en-02-dashboard-shell`
+    -   `chore/en-02-initial-ci`
 4.  Make small, focused commits with descriptive messages.
 5.  Push the branch and open a Pull Request to `main`.
 6.  Request at least one team review; address review comments.
@@ -672,7 +597,7 @@ meeting times must be confirmed by the team.
   Week 2 --- Wednesday                Team check-in; complete
                                       sign-in/sign-out; integrate
                                       account-type retrieval; build the
-                                      minimal dashboard shell if approved
+                                      initial CI workflow structure
 
   Week 2 --- Friday                   Run focused automated and manual
                                       tests; check coverage; fix defects;
@@ -713,8 +638,7 @@ should not be described as a meeting held every calendar day.
 4.  Demonstrate sign-in and session handling --- Development Team.
 5.  Demonstrate sign-out and protected-screen behavior --- Development
     Team.
-6.  Demonstrate the minimal authenticated dashboard shell, if approved
-    --- Development Team.
+6.  Review progress on the initial GitHub Actions workflow.
 7.  Review incomplete items, defects, test results, and coverage
     evidence.
 8.  Receive instructor feedback.
@@ -722,8 +646,7 @@ should not be described as a meeting held every calendar day.
 
 **Expected increment:** A runnable Flutter foundation connected to
 Supabase/PostgreSQL, with a working registration, sign-in, and sign-out
-flow. A minimal dashboard shell is included only if approved by the
-Product Owner and completed within capacity.
+flow. The initial CI workflow is under construction.
 
 ## 13. Sprint Retrospective Plan
 
@@ -800,12 +723,8 @@ retrospective outcomes as facts before the meeting occurs.
                                                             redistribute work when
                                                             necessary
 
-  Sprint overcommitment Medium            High              Confirm 13 points
-                                                            through Planning
-                                                            Poker; defer EN-02
-                                                            dashboard shell first
-                                                            if capacity is
-                                                            insufficient
+  Sprint overcommitment Medium            High              Keep the 12-point commitment
+                                                            and defer non-core work first.
   --------------------------------------------------------------------------------
 
 ## 15. Success Metrics
@@ -828,8 +747,6 @@ outcomes:
 -   [ ] A signed-in user can sign out and return to the sign-in/welcome
     screen.
 -   [ ] Protected dashboard access is blocked after sign-out.
--   [ ] The minimal dashboard shell is demonstrated if it remains
-    approved Sprint scope.
 -   [ ] Selected acceptance criteria are met.
 -   [ ] Relevant automated tests pass and manual user-flow checks are
     recorded.
@@ -866,9 +783,7 @@ tests with at least 70% coverage. - Correct job ordering using `needs`
 the latest green run. - Screenshots saved in `/docs`. - A README section
 explaining the pipeline and its secrets.
 
-**Timing:** This is a Week 5 assignment. It is recorded here as a
-follow-up requirement, not as a claim that the pipeline is already
-implemented or that it was completed during Sprint 1. The exact Flutter
+**Timing:** Sprint 1 includes the initial EN-02 workflow setup. Full validation and submission evidence are Week 5 follow-up work. The exact Flutter
 lint/format commands and workflow file must be agreed and tested by the
 team.
 
@@ -931,11 +846,7 @@ already been implemented.
                           in the Week 3 Sprint 1 example   numbered user story.
                           and original Sprint 1 plan       
 
-  Dashboard               Not one of the 20 numbered       Retain only as
-                          Product Backlog stories; appears conditional supporting
-                          in the Week 3 example and        enabler EN-02,
-                          original Sprint 1 plan           requiring Product Owner
-                                                           confirmation.
+  Dashboard               Earlier plan included a shell.  Standalone dashboard deferred.
 
   Registration account    Project Proposal and original    Propose a Product
   type                    Sprint 1 plan require Customer   Backlog refinement so
@@ -951,10 +862,8 @@ already been implemented.
                           for its separate Grade           its Java toolchain.
                           Calculator assignment            
 
-  CI/CD                   Project Proposal says GitHub     Record as a Week 5
-                          Actions (planned); Week 5        follow-up; do not claim
-                          homework specifies the pipeline  it is already
-                          requirements                     implemented.
+  CI/CD                   Week 5 defines the pipeline.    EN-02 starts the workflow;
+                                                            validation remains Week 5.
 
   Git workflow            Course material teaches GitFlow  Propose GitHub Flow for
                           and GitHub Flow; Git Assignment  Bookin; do not treat
@@ -972,19 +881,11 @@ already been implemented.
 
 ## 19. Open Decisions Before Final Submission
 
-The team should confirm these items before treating this planning draft
-as final: 1. Sprint calendar start/end dates and the time of the
-Monday/Wednesday/Friday check-ins. 2. Product Owner approval of the
-US-01 Customer/Provider refinement. 3. Product Owner approval of EN-02
-dashboard shell; defer it if the team wants the conservative 11-point
-commitment. 4. The exact PostgreSQL profile/role schema and
-corresponding database access policies. 5. The agreed password policy
-and registration fields. 6. The final estimate values after Planning
-Poker. 7. GitHub Flow as the team's official Bookin workflow. 8. The
-actual repository URL, GitHub Project board, issues, milestone, and
-screenshots. 9. Test coverage report and test evidence after
-implementation. 10. Week 5 GitHub Actions workflow, last green run link,
-screenshots, and README notes when completed.
+- Confirm Sprint start and end dates and check-in times with the team.
+- Confirm implementation details for the profile and access policies as needed.
+- Capture the current GitHub Project board screenshot for Week 3.
+- Record test results and measured coverage after running the tests.
+- Complete Week 5 pipeline validation, README notes, and green-run evidence.
 
 ## 20. Team Commitment and Sign-off
 
