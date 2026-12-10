@@ -32,13 +32,17 @@ class ConfigErrorApp extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     const Text(
-                      'Copy env.example.json to env.json, fill in SUPABASE_URL '
-                      'and SUPABASE_ANON_KEY, then run:',
+                      'Copy env.example.json to env.json if needed, then run:',
                     ),
                     const SizedBox(height: 12),
                     const SelectableText(
                       'flutter run --dart-define-from-file=env.json',
                       style: TextStyle(fontFamily: 'monospace'),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'The local env.json file is ignored by Git. Never use a '
+                      'Supabase secret or service_role key in the Flutter app.',
                     ),
                     if (details != null) ...<Widget>[
                       const SizedBox(height: 12),
