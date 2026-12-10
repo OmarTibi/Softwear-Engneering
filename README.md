@@ -1,0 +1,132 @@
+# Bookin
+
+Bookin is a digital booking platform built with Flutter (Dart), Material 3, Supabase Auth and PostgreSQL (Supabase).
+This repository state is **Sprint 1: account access** (Software Engineering, Section 101).
+
+| Sprint 1 item | What is implemented |
+| --- | --- |
+| EN-01 Project setup | Flutter/Material 3 shell, Supabase connection, this README, screen map below |
+| US-01 Create account | Registration as **Customer** or **Provider**, validation, duplicate-email handling, linked `profiles` row |
+| US-02 Sign in | Email + password sign-in, clear errors, session restore, account type shown on the placeholder screen |
+| US-03 Sign out | Sign Out button ends the session and returns to the welcome screen |
+| EN-02 CI | `.github/workflows/flutter-ci.yml` (lint, test, build). **Under Construction** until a green run is recorded |
+
+Not in Sprint 1: password reset (US-04), listings, search, reservations, provider tools, favorites, notifications.
+
+## Screen map
+
+```
+Welcome ──> Create account ──(success)──> Signed-in placeholder ──(Sign out)──> Welcome
+   │               ▲  │
+   └──> Sign in ───┘  └──(success)──────> Signed-in placeholder
+```
+
+`AuthGate` (lib/screens/auth_gate.dart) builds the signed-in screen only when a session exists, so a signed-out
+user can never reach protected content.
+
+## Requirements
+
+- Flutter SDK (stable channel) with Dart 3.3 or newer - run `flutter doctor` and fix what it reports
+- A free Supabase project (https://supabase.com)
+- For mobile: an Android emulator/device or an iOS simulator; for the quickest start use Chrome (web)
+
+## Setup
+
+1. **Generate the native platform folders** (they are not stored in the zip, so they always match your Flutter version).
+   From the project folder run once:
+
+   ```bash
+   flutter create --project-name bookin --org com.bookin --platforms=android,ios,web .
+   ```
+
+   This adds `android/`, `ios/` and `web/`. It does not replace the files in `lib/` or `test/`.
+
+2. **Create the database objects.** In Supabase open *SQL Editor*, paste the contents of `supabase/schema.sql` and run it.
+   This creates the `profiles` table (`id`, `account_type` = `customer`/`provider`, `display_name`, `created_at`),
+   enables Row Level Security, and adds a trigger that creates the profile when an account is registered.
+
+3. **Optional but easiest for development:** in Supabase open *Authentication > Providers > Email* and turn off
+   *Confirm email*. The app also works with confirmation on: it then asks the user to confirm the email and sign in.
+
+4. **Add your Supabase keys.** In Supabase open *Project Settings > API* and copy the *Project URL* and the
+   *anon public* key. Then:
+
+   ```bash
+   cp env.example.json env.json      # Windows PowerShell: Copy-Item env.example.json env.json
+   ```
+
+   Edit `env.json` and fill in `SUPABASE_URL` and `SUPABASE_ANON_KEY`. `env.json` is git-ignored: **never commit it**,
+   and never use the `service_role` key in the app.
+
+5. **Install packages and check the code:**
+
+   ```bash
+   flutter pub get
+   dart format lib test
+   flutter analyze
+   flutter test
+   ```
+
+## Run
+
+```bash
+flutter run -d chrome --dart-define-from-file=env.json      # web
+flutter run --dart-define-from-file=env.json                # connected device or emulator
+```
+
+If the keys are missing, the app shows a "Supabase is not configured" screen instead of crashing.
+
+## Manual test checklist (Sprint 1 acceptance)
+
+1. Open the app: the welcome screen appears.
+2. *Create account*: submit empty fields -> validation messages appear.
+3. Use a password like `abc` -> "at least 8 characters"; `abcdefgh` -> "at least one number"; `abcdefg1` -> "at least one uppercase letter".
+4. Register as **Customer** with a valid email and password such as `Bookin2026` -> success message and the signed-in screen shows *Account type: Customer*.
+5. Sign out -> back to the welcome screen. Register again with the same email -> "already registered" error.
+6. Register a second account as **Provider** -> signed-in screen shows *Account type: Provider*.
+7. Sign in with a wrong password -> "Incorrect email or password." and no protected content.
+8. Sign in with a correct password -> signed-in screen. Close and reopen the app -> the session is restored.
+9. In Supabase *Table Editor > profiles*: one row per account with the right `account_type`, and no password column.
+
+## Project structure
+
+```
+lib/
+  main.dart                      entry point, Supabase initialisation
+  app.dart                       MaterialApp, Material 3 theme
+  config/app_config.dart         reads SUPABASE_URL / SUPABASE_ANON_KEY (--dart-define)
+  auth/                          AuthRepository interface, Supabase implementation, validators, models
+  screens/                       welcome, register, login, signed-in placeholder, auth gate, config error
+  widgets/auth_layout.dart       shared page layout
+supabase/schema.sql              profiles table, RLS, registration trigger
+test/                            validator tests + widget tests using a fake AuthRepository
+.github/workflows/flutter-ci.yml GitHub Actions: lint -> test -> build
+```
+
+## Testing
+
+Tests follow Arrange-Act-Assert and use an in-memory fake instead of Supabase, so they run offline:
+
+```bash
+flutter test --coverage
+```
+
+Project target: at least 70% coverage (Proposal, Section 9).
+
+## CI (EN-02, Under Construction)
+
+The workflow runs on `push` and `pull_request`: **lint** (`dart format --output=none --set-exit-if-changed lib test`,
+`flutter analyze --no-fatal-infos`) -> **test** (`flutter test --coverage`, 70% gate) -> **build** (debug APK), ordered
+with `needs` and with Flutter dependencies cached. No secrets are needed because the build does not call Supabase.
+Run `dart format lib test` before pushing, otherwise the format check fails.
+After the first successful run, save the run link and a screenshot under `docs/`.
+
+## Release note
+
+For a **release** Android build, add `<uses-permission android:name="android.permission.INTERNET"/>` to
+`android/app/src/main/AndroidManifest.xml` (debug builds already have it).
+
+## Git workflow
+
+GitHub Flow: keep `main` stable, one short feature branch per story (`feature/us-01-registration`, ...), pull request,
+at least one review, then merge. Never commit `env.json` or any key.
