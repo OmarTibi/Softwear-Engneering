@@ -9,7 +9,7 @@ This repository state is **Sprint 1: account access** (Software Engineering, Sec
 | US-01 Create account | Registration as **Customer** or **Provider**, validation, duplicate-email handling, linked `profiles` row |
 | US-02 Sign in | Email + password sign-in, clear errors, session restore, account type shown on the placeholder screen |
 | US-03 Sign out | Sign Out button ends the session and returns to the welcome screen |
-| EN-02 CI | `.github/workflows/flutter-ci.yml` (lint, test, build). [Verified in latest successful run #5](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48587381968) |
+| EN-02 CI | `.github/workflows/flutter-ci.yml` (lint, test, build). [Verified in latest successful run #20](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48667809830) |
 
 Not in Sprint 1: password reset (US-04), listings, search, reservations, provider tools, favorites, notifications.
 
@@ -41,9 +41,10 @@ user can never reach protected content.
 
    This adds `android/`, `ios/` and `web/`. It does not replace the files in `lib/` or `test/`.
 
-2. **Create the database objects.** In Supabase open *SQL Editor*, paste the contents of `supabase/schema.sql` and run it.
-   This creates the `profiles` table (`id`, `account_type` = `customer`/`provider`, `display_name`, `created_at`),
-   enables Row Level Security, and adds a trigger that creates the profile when an account is registered.
+2. **Set up the database.** In a new Supabase project, run [the initial profiles and auth migration](supabase/migrations/20261211000100_initial_profiles_and_auth.sql) in the SQL Editor. It creates `public.profiles`, enables row-level security, grants authenticated users permission to read their own profile, and creates a profile when a user signs up.
+
+   For an existing Bookin project, compare the live table and constraints, RLS policies, grants, signup trigger, and existing profile rows with the migration before applying database changes. Resolve differences and check for missing profiles for users created before the trigger.
+
 
 3. **Optional but easiest for development:** in Supabase open *Authentication > Providers > Email* and turn off
    *Confirm email*. The app also works with confirmation on: it then asks the user to confirm the email and sign in.
@@ -100,7 +101,7 @@ lib/
   auth/                          AuthRepository interface, Supabase implementation, validators, models
   screens/                       welcome, register, login, signed-in placeholder, auth gate, config error
   widgets/auth_layout.dart       shared page layout
-supabase/schema.sql              profiles table, RLS, registration trigger
+supabase/migrations/             versioned database setup, including profiles, RLS, grants, and signup trigger
 test/                            validator tests + widget tests using a fake AuthRepository
 .github/workflows/flutter-ci.yml GitHub Actions: lint -> test -> build
 ```
@@ -125,7 +126,7 @@ Project target: at least 70% coverage (Proposal, Section 9).
 
 The workflow requires no custom GitHub Actions secrets. Tests use an in-memory auth repository and the debug build compiles without connecting to Supabase. Keep local Supabase settings in the ignored `env.json`.
 
-[Latest successful run #5](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48587381968) on `main` passed all three jobs and recorded **89.1% line coverage (254 of 285 lines)**. See the [CI evidence](docs/flutter-ci-run-2.md) and the saved [GitHub Actions screenshot](docs/flutter-ci-run-2.png) (initial green run #2).
+[Latest successful run #20](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48667809830) on `main` passed all three jobs, including **32 tests** and **89.1% line coverage (254 of 285 lines)**. [Run #19](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48665777740) passed all three jobs on the `pull_request` event for [PR #24](https://github.com/OmarTibi/Softwear-Engneering/pull/24). See the [CI evidence](docs/flutter-ci-run-2.md) and the saved [GitHub Actions screenshot](docs/flutter-ci-run-2.png) (initial green run #2).
 
 ## Release note
 
