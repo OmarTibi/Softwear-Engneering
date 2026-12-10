@@ -17,7 +17,7 @@ Future<void> main() async {
   try {
     await Supabase.initialize(
       url: AppConfig.supabaseUrl,
-      anonKey: AppConfig.supabaseAnonKey,
+      anonKey: AppConfig.supabaseClientKey,
     );
   } catch (error) {
     runApp(ConfigErrorApp(details: error.toString()));
