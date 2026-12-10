@@ -1,4 +1,6 @@
--- Bookin Sprint 1: profile / role model (run once in Supabase > SQL Editor).
+-- Historical Sprint 1 schema kept for reference.
+-- For database setup, use migrations/20261211000100_initial_profiles_and_auth.sql.
+-- The migration includes the authenticated SELECT grant for profile reads.
 -- Supabase Auth keeps credentials in auth.users; this table never stores passwords.
 
 create table if not exists public.profiles (
