@@ -1,7 +1,7 @@
 # Bookin
 
 Bookin is a digital booking platform built with Flutter (Dart), Material 3, Supabase Auth and PostgreSQL (Supabase).
-This repository state is **Sprint 1: account access** (Software Engineering, Section 101).
+Sprint 1 was administratively closed on **11 December 2026** at the Product Owner's direction (Software Engineering, Section 101). The closeout record is in [docs/sprint-1-plan.md](docs/sprint-1-plan.md) and [docs/project-board-report.md](docs/project-board-report.md).
 
 | Sprint 1 item | What is implemented |
 | --- | --- |
@@ -9,7 +9,7 @@ This repository state is **Sprint 1: account access** (Software Engineering, Sec
 | US-01 Create account | Registration as **Customer** or **Provider**, validation, duplicate-email handling, linked `profiles` row |
 | US-02 Sign in | Email + password sign-in, clear errors, session restore, account type shown on the placeholder screen |
 | US-03 Sign out | Sign Out button ends the session and returns to the welcome screen |
-| EN-02 CI | `.github/workflows/flutter-ci.yml` (lint, test, build). [Verified in latest successful run #20](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48667809830) |
+| EN-02 CI | `.github/workflows/flutter-ci.yml` (lint, test, build). [Verified in latest successful run #30](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48676162637) |
 
 Not in Sprint 1: password reset (US-04), listings, search, reservations, provider tools, favorites, notifications.
 
@@ -79,7 +79,11 @@ flutter run --dart-define-from-file=env.json                # connected device o
 
 If the keys are missing, the app shows a "Supabase is not configured" screen instead of crashing.
 
-## Manual test checklist (Sprint 1 acceptance)
+## Manual acceptance checklist (Sprint 1)
+
+The Product Owner confirmed on 11 December 2026 that the Customer account flow was manually tested and worked. The Provider profile verification is recorded in [Issue #1](https://github.com/OmarTibi/Softwear-Engneering/issues/1). No new tests were run during closeout.
+
+The following checklist remains a reusable setup/acceptance guide:
 
 1. Open the app: the welcome screen appears.
 2. *Create account*: submit empty fields -> validation messages appear.
@@ -126,7 +130,7 @@ Project target: at least 70% coverage (Proposal, Section 9).
 
 The workflow requires no custom GitHub Actions secrets. Tests use an in-memory auth repository and the debug build compiles without connecting to Supabase. Keep local Supabase settings in the ignored `env.json`.
 
-[Latest successful run #20](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48667809830) on `main` passed all three jobs, including **32 tests** and **89.1% line coverage (254 of 285 lines)**. [Run #19](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48665777740) passed all three jobs on the `pull_request` event for [PR #24](https://github.com/OmarTibi/Softwear-Engneering/pull/24). See the [CI evidence](docs/flutter-ci-run-2.md) and the saved [GitHub Actions screenshot](docs/flutter-ci-run-2.png) (initial green run #2).
+[Latest successful run #30](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48676162637) on `main` passed all three jobs, including **32 tests** and **89.1% line coverage (254 of 285 lines)**. It ran after [PR #26](https://github.com/OmarTibi/Softwear-Engneering/pull/26) merged. Earlier evidence includes [Run #20](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48667809830) and [PR Run #19](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48665777740). See the [updated CI evidence](docs/flutter-ci-run-2.md) and the saved [initial GitHub Actions screenshot](docs/flutter-ci-run-2.png). Run #30 is historical evidence; no CI run was started during closeout.
 
 ## Release note
 
