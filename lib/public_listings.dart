@@ -8,6 +8,7 @@ class PublicListing {
     this.price,
     this.currency,
     this.rating,
+    this.category,
   });
 
   factory PublicListing.fromRow(Map<String, dynamic> row) {
@@ -24,6 +25,7 @@ class PublicListing {
       price: row['price'] as num?,
       currency: row['currency'] as String?,
       rating: row['rating'] as num?,
+      category: (row['category'] as String?)?.trim(),
     );
   }
 
@@ -33,6 +35,7 @@ class PublicListing {
   final num? price;
   final String? currency;
   final num? rating;
+  final String? category;
 }
 
 Future<List<PublicListing>> fetchPublicListings() async {

@@ -32,6 +32,16 @@ HTTPS links in `photo_urls`, a `price` and three-letter uppercase `currency`,
 and a `rating` from 0 to 5. Check both gallery controls and confirm a second
 listing without these fields hides them. The published-only policy still applies.
 
+## Sprint 2 · Browse listing categories (US-07)
+
+Apply [the category migration](supabase/migrations/20261220000100_listing_categories.sql)
+after US-06. Set `category` to **Tours** on the demo walk and **Photography**
+on the studio session. Keep the pottery workshop unpublished with **Crafts**.
+Open **Browse services** and check that only Tours and Photography appear as
+categories. Select each one, open a service and go back to the filtered list.
+**All services** restores every published listing, including uncategorized ones.
+The filter stays hidden until at least one published listing has a category.
+
 ## Screen map
 
 ```
