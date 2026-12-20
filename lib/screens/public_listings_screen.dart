@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+
+import '../public_listings.dart';
+
+class PublicListingsScreen extends StatefulWidget {
+  const PublicListingsScreen({super.key, required this.load});
+
+  final Future<List<PublicListing>> Function() load;
+
+  @override
+  State<PublicListingsScreen> createState() => _PublicListingsScreenState();
+}
+
+class _PublicListingsScreenState extends State<PublicListingsScreen> {
+  late Future<List<PublicListing>> _listings = widget.load();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Services')),
+      body: SafeArea(
+        child: FutureBuilder<List<PublicListing>>(
+          future: _listings,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (snapshot.hasError || snapshot.requireData.isEmpty) {
+              return Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(snapshot.hasError
+                        ? 'Could not load services.'
+                        : 'No services are available yet.'),
+                    TextButton(
+                      onPressed: () {
+                        setState(() {
+                          _listings = widget.load();
+                        });
+                      },
+                      child: Text(snapshot.hasError ? 'Try again' : 'Refresh'),
+                    ),
+                  ],
+                ),
+              );
+            }
+            final services = snapshot.requireData;
+            return ListView.builder(
+              padding: const EdgeInsets.all(16),
+              itemCount: services.length,
+              itemBuilder: (context, index) {
+                final service = services[index];
+                return Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.storefront_outlined),
+                    title: Text(service.title),
+                    subtitle: service.description.isEmpty
+                        ? null
+                        : Text(service.description),
+                  ),
+                );
+              },
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

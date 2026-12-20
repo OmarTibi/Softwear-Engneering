@@ -1,14 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../auth/auth_repository.dart';
+import '../public_listings.dart';
+import 'public_listings_screen.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
 
 /// First screen for visitors who are not signed in.
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key, required this.authRepository});
+  const WelcomeScreen({
+    super.key,
+    required this.authRepository,
+    this.loadListings = fetchPublicListings,
+  });
 
   final AuthRepository authRepository;
+  final Future<List<PublicListing>> Function() loadListings;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +50,17 @@ class WelcomeScreen extends StatelessWidget {
                     style: theme.textTheme.bodyLarge,
                   ),
                   const SizedBox(height: 40),
+                  FilledButton.tonalIcon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            PublicListingsScreen(load: loadListings),
+                      ),
+                    ),
+                    icon: const Icon(Icons.explore_outlined),
+                    label: const Text('Browse services'),
+                  ),
+                  const SizedBox(height: 12),
                   FilledButton(
                     key: const Key('welcome_register_button'),
                     onPressed: () {
