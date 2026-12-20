@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../auth/app_user.dart';
 import '../auth/auth_failure.dart';
 import '../auth/auth_repository.dart';
+import '../public_listings.dart';
+import 'public_listings_screen.dart';
 
 /// Authenticated placeholder shown after sign-in (not a dashboard feature).
 /// Also hosts US-03: sign out.
@@ -89,10 +91,15 @@ class _HomePlaceholderScreenState extends State<HomePlaceholderScreen> {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    'Listings, search and reservations arrive later.',
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodySmall,
+                  FilledButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const PublicListingsScreen(
+                            load: fetchPublicListings),
+                      ),
+                    ),
+                    icon: const Icon(Icons.explore_outlined),
+                    label: const Text('Browse services'),
                   ),
                   const SizedBox(height: 32),
                   OutlinedButton.icon(
