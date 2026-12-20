@@ -13,6 +13,15 @@ Sprint 1 was administratively closed on **11 December 2026** at the Product Owne
 
 Not in Sprint 1: password reset (US-04), listings, search, reservations, provider tools, favorites, notifications.
 
+## Sprint 2 · Browse services (US-05)
+
+Apply [the listings migration](supabase/migrations/20261217000100_public_listings.sql)
+to the target Supabase project before testing. In a test project, add two rows
+to `public.listings` with distinct titles. Set `is_published` to true for one
+and leave the other as a draft. Open **Browse services** from Welcome while
+signed out. Only the published title should appear. Verify the same result
+through an anonymous API read without a publication filter to check RLS.
+
 ## Screen map
 
 ```
