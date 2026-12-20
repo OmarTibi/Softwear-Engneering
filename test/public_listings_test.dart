@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bookin/public_listings.dart';
+import 'package:bookin/screens/price_filter_dialog.dart';
 import 'package:bookin/screens/welcome_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,6 +9,68 @@ import 'package:flutter_test/flutter_test.dart';
 import 'helpers/fake_auth_repository.dart';
 
 void main() {
+  test('price bounds are inclusive, currency-specific and optional', () {
+    const range = PriceFilter('USD', 0, 25.50);
+    PublicListing item(num? price, [String currency = 'USD']) =>
+        PublicListing('Service', '', price: price, currency: currency);
+    expect(range.matches(item(0)), isTrue);
+    expect(range.matches(item(25.50)), isTrue);
+    expect(range.matches(item(25.51)), isFalse);
+    expect(range.matches(item(null)), isFalse);
+    expect(range.matches(item(10, 'EUR')), isFalse);
+    expect(const PriceFilter('USD', 30, null).matches(item(29)), isFalse);
+    expect(const PriceFilter('USD', null, 30).matches(item(30)), isTrue);
+  });
+
+  testWidgets(
+      'validate prices, apply with search and category, clear only price',
+      (tester) async {
+    await tester.pumpWidget(MaterialApp(
+        home: WelcomeScreen(
+      authRepository: FakeAuthRepository(),
+      loadListings: () async => const [
+        PublicListing('Walk', 'City',
+            category: 'Tours', price: 25, currency: 'USD'),
+        PublicListing('Bus', 'City',
+            category: 'Tours', price: 75, currency: 'USD'),
+        PublicListing('Other', 'City', category: 'Tours'),
+        PublicListing('Studio', 'City',
+            category: 'Photography', price: 25, currency: 'USD'),
+        PublicListing('Hill', 'Forest',
+            category: 'Tours', price: 25, currency: 'USD'),
+      ],
+    )));
+    Future<void> tap(String text) async {
+      await tester.tap(find.text(text));
+      await tester.pumpAndSettle();
+    }
+
+    await tap('Browse services');
+    await tap('Tours');
+    await tester.enterText(find.byType(TextField), 'city');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    await tap('Price range');
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.first, '25');
+    await tester.enterText(fields.last, '10');
+    await tap('Apply');
+    expect(find.text('Minimum cannot exceed maximum.'), findsOneWidget);
+    await tester.enterText(fields.last, '25');
+    await tap('Apply');
+    expect(find.byType(ListTile), findsOneWidget);
+    expect(find.text('Walk'), findsOneWidget);
+    await tap('USD 25.00 – 25.00');
+    await tester.enterText(fields.first, '30');
+    await tester.enterText(fields.last, '50');
+    await tap('Apply');
+    expect(find.textContaining('No matching services'), findsOneWidget);
+    await tester.tap(find.byTooltip('Clear price filter'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsNWidgets(3));
+    expect(find.text('Other'), findsOneWidget);
+  });
+
   testWidgets(
       'search submits by keyboard or button and clears without categories',
       (tester) async {
