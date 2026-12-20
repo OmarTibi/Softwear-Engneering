@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../public_listings.dart';
 import 'listing_details_screen.dart';
+import 'price_filter_dialog.dart';
 
 class PublicListingsScreen extends StatefulWidget {
   const PublicListingsScreen({super.key, required this.load});
@@ -15,6 +16,17 @@ class PublicListingsScreen extends StatefulWidget {
 class _PublicListingsScreenState extends State<PublicListingsScreen> {
   late Future<List<PublicListing>> _listings = widget.load();
   String? _selectedCategory;
+  PriceFilter? _price;
+
+  Future<void> _editPrice(List<String> currencies) async {
+    final result = await showDialog<PriceFilter>(
+      context: context,
+      builder: (_) =>
+          PriceFilterDialog(currencies: currencies, current: _price),
+    );
+    if (mounted && result != null) setState(() => _price = result);
+  }
+
   final _search = TextEditingController();
   String _query = '';
 
@@ -105,7 +117,15 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
                 .toSet()
                 .toList()
               ..sort();
+            final currencies = all
+                .where((s) => s.price != null)
+                .map((s) => s.currency)
+                .whereType<String>()
+                .toSet()
+                .toList()
+              ..sort();
             final services = all.where((s) {
+              if (_price != null && !_price!.matches(s)) return false;
               if (_selectedCategory != null &&
                   s.category != _selectedCategory) {
                 return false;
@@ -114,7 +134,8 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
                   s.title.toLowerCase().contains(_query) ||
                   s.description.toLowerCase().contains(_query);
             }).toList();
-            final headerCount = categories.isEmpty ? 1 : 2;
+            final headerCount =
+                categories.isEmpty && currencies.isEmpty ? 1 : 2;
             return ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: headerCount + (services.isEmpty ? 1 : services.length),
@@ -127,27 +148,48 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
                       spacing: 8,
                       runSpacing: 4,
                       children: [
-                        for (final category in <String?>[null, ...categories])
-                          ChoiceChip(
-                            label: Text(category ?? 'All services'),
-                            selected: category == _selectedCategory,
-                            onSelected: (_) => setState(() {
-                              _selectedCategory = category;
-                            }),
+                        if (currencies.isNotEmpty)
+                          InputChip(
+                            avatar: const Icon(Icons.tune, size: 18),
+                            label: Text(_price?.label ?? 'Price range'),
+                            onPressed: () => _editPrice(currencies),
+                            deleteButtonTooltipMessage: 'Clear price filter',
+                            onDeleted: _price == null
+                                ? null
+                                : () => setState(() => _price = null),
                           ),
+                        if (categories.isNotEmpty)
+                          for (final category in <String?>[null, ...categories])
+                            ChoiceChip(
+                              label: Text(category ?? 'All services'),
+                              selected: category == _selectedCategory,
+                              onSelected: (_) => setState(() {
+                                _selectedCategory = category;
+                              }),
+                            ),
                       ],
                     ),
                   );
                 }
                 if (services.isEmpty) {
-                  return const Center(
-                      child: Text('No matching services. Try another search.'));
+                  return Center(
+                      child: Text(_price == null
+                          ? 'No matching services. Try another search.'
+                          : 'No matching services. Try another price range.'));
                 }
                 final service = services[index - headerCount];
                 return Card(
                   child: ListTile(
                     leading: const Icon(Icons.storefront_outlined),
-                    title: Text(service.title),
+                    title: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(service.title),
+                          if (service.price != null && service.currency != null)
+                            Text(
+                                '${service.currency} ${service.price!.toStringAsFixed(2)}',
+                                style: Theme.of(context).textTheme.labelLarge),
+                        ]),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(

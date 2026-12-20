@@ -51,6 +51,15 @@ Try **portrait** under **Tours** to see the no-match message. Switch to
 **All services** to find the studio session. Clear the query to restore the
 list for the active category. No additional database migration is needed.
 
+## Sprint 2 · Filter listings by price (US-09)
+
+In **Browse services**, choose **Price range**, enter either or both bounds
+and select **Apply**. Both endpoints count. With the demo data, USD 25–50
+should show only the walking tour. USD 30–50 should show no results.
+The filter uses the chosen currency without conversion and hides unpriced
+services while active. Clear it with the × to keep your search and category.
+This uses the US-06 price fields and requires no new migration.
+
 ## Screen map
 
 ```
