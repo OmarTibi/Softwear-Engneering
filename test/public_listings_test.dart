@@ -8,6 +8,67 @@ import 'package:flutter_test/flutter_test.dart';
 import 'helpers/fake_auth_repository.dart';
 
 void main() {
+  testWidgets(
+      'search submits by keyboard or button and clears without categories',
+      (tester) async {
+    await tester.pumpWidget(MaterialApp(
+        home: WelcomeScreen(
+      authRepository: FakeAuthRepository(),
+      loadListings: () async => const [
+        PublicListing('Studio', 'Portrait session'),
+        PublicListing('Old City', 'Guided walk'),
+      ],
+    )));
+    await tester.tap(find.text('Browse services'));
+    await tester.pumpAndSettle();
+    final field = find.byType(TextField);
+    await tester.enterText(field, '  cITy ');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(find.text('Old City'), findsOneWidget);
+    expect(find.text('Studio'), findsNothing);
+    await tester.enterText(field, 'portrait');
+    await tester.tap(find.byTooltip('Search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Studio'), findsOneWidget);
+    expect(find.text('Old City'), findsNothing);
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsNWidgets(2));
+  });
+
+  testWidgets('search respects category, handles no matches and survives back',
+      (tester) async {
+    await tester.pumpWidget(MaterialApp(
+        home: WelcomeScreen(
+      authRepository: FakeAuthRepository(),
+      loadListings: () async => const [
+        PublicListing('Studio', 'Portrait session', category: 'Photography'),
+        PublicListing('Old City', 'Guided walk', category: 'Tours'),
+      ],
+    )));
+    await tester.tap(find.text('Browse services'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tours'));
+    await tester.enterText(find.byType(TextField), 'stud');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('No matching services'), findsOneWidget);
+    expect(find.byType(ListTile), findsNothing);
+    await tester.tap(find.text('All services'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Studio'));
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('stud'), findsOneWidget);
+    expect(find.text('Old City'), findsNothing);
+    await tester.enterText(find.byType(TextField), '   ');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsNWidgets(2));
+  });
+
   testWidgets('categories filter the list and survive a details visit',
       (tester) async {
     await tester.pumpWidget(MaterialApp(
