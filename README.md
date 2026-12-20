@@ -22,9 +22,20 @@ and leave the other as a draft. Open **Browse services** from Welcome while
 signed out. Only the published title should appear. Verify the same result
 through an anonymous API read without a publication filter to check RLS.
 
+## Sprint 2 · Service details (US-06)
+
+From Welcome or the signed-in home screen, choose **Browse services** and tap
+a listing to read its full description. Back returns to the list.
+Apply [the details migration](supabase/migrations/20261218000100_listing_details.sql)
+after US-05 to enable optional fields. Test a published listing with two public
+HTTPS links in `photo_urls`, a `price` and three-letter uppercase `currency`,
+and a `rating` from 0 to 5. Check both gallery controls and confirm a second
+listing without these fields hides them. The published-only policy still applies.
+
 ## Screen map
 
 ```
+Welcome or signed-in home ──> Browse services ──> Service details
 Welcome ──> Create account ──(success)──> Signed-in placeholder ──(Sign out)──> Welcome
    │               ▲  │
    └──> Sign in ───┘  └──(success)──────> Signed-in placeholder

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../public_listings.dart';
+import 'listing_details_screen.dart';
 
 class PublicListingsScreen extends StatefulWidget {
   const PublicListingsScreen({super.key, required this.load});
@@ -55,9 +56,16 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
                   child: ListTile(
                     leading: const Icon(Icons.storefront_outlined),
                     title: Text(service.title),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ListingDetailsScreen(service: service),
+                      ),
+                    ),
                     subtitle: service.description.isEmpty
                         ? null
-                        : Text(service.description),
+                        : Text(service.description,
+                            maxLines: 2, overflow: TextOverflow.ellipsis),
                   ),
                 );
               },
