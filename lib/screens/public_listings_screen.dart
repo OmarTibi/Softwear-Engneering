@@ -14,6 +14,7 @@ class PublicListingsScreen extends StatefulWidget {
 
 class _PublicListingsScreenState extends State<PublicListingsScreen> {
   late Future<List<PublicListing>> _listings = widget.load();
+  String? _selectedCategory;
 
   @override
   Widget build(BuildContext context) {
@@ -46,12 +47,42 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
                 ),
               );
             }
-            final services = snapshot.requireData;
+            final all = snapshot.requireData;
+            final categories = all
+                .map((s) => s.category)
+                .whereType<String>()
+                .where((name) => name.isNotEmpty)
+                .toSet()
+                .toList()
+              ..sort();
+            final services = _selectedCategory == null
+                ? all
+                : all.where((s) => s.category == _selectedCategory).toList();
+            final headerCount = categories.isEmpty ? 0 : 1;
             return ListView.builder(
               padding: const EdgeInsets.all(16),
-              itemCount: services.length,
+              itemCount: services.length + headerCount,
               itemBuilder: (context, index) {
-                final service = services[index];
+                if (index < headerCount) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      children: [
+                        for (final category in <String?>[null, ...categories])
+                          ChoiceChip(
+                            label: Text(category ?? 'All services'),
+                            selected: category == _selectedCategory,
+                            onSelected: (_) => setState(() {
+                              _selectedCategory = category;
+                            }),
+                          ),
+                      ],
+                    ),
+                  );
+                }
+                final service = services[index - headerCount];
                 return Card(
                   child: ListTile(
                     leading: const Icon(Icons.storefront_outlined),
