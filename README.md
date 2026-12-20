@@ -42,6 +42,15 @@ categories. Select each one, open a service and go back to the filtered list.
 **All services** restores every published listing, including uncategorized ones.
 The filter stays hidden until at least one published listing has a category.
 
+## Sprint 2 · Search listings by text (US-08)
+
+Open **Browse services** and submit a partial name or description with the
+search icon or keyboard. Search ignores case and surrounding spaces and runs
+on the published listings already loaded for the selected category.
+Try **portrait** under **Tours** to see the no-match message. Switch to
+**All services** to find the studio session. Clear the query to restore the
+list for the active category. No additional database migration is needed.
+
 ## Screen map
 
 ```

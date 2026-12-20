@@ -15,6 +15,56 @@ class PublicListingsScreen extends StatefulWidget {
 class _PublicListingsScreenState extends State<PublicListingsScreen> {
   late Future<List<PublicListing>> _listings = widget.load();
   String? _selectedCategory;
+  final _search = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _submit(String text) {
+    FocusScope.of(context).unfocus();
+    setState(() => _query = text.trim().toLowerCase());
+  }
+
+  Widget _searchField() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: TextField(
+        controller: _search,
+        textInputAction: TextInputAction.search,
+        onSubmitted: _submit,
+        onChanged: (value) {
+          if (value.isEmpty) setState(() => _query = '');
+        },
+        decoration: InputDecoration(
+          labelText: 'Search services',
+          hintText: 'Name or description',
+          border: const OutlineInputBorder(),
+          prefixIcon: IconButton(
+            tooltip: 'Search',
+            icon: const Icon(Icons.search),
+            onPressed: () => _submit(_search.text),
+          ),
+          suffixIcon: ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _search,
+            builder: (context, value, child) => value.text.isEmpty
+                ? const SizedBox.shrink()
+                : IconButton(
+                    tooltip: 'Clear search',
+                    icon: const Icon(Icons.clear),
+                    onPressed: () {
+                      _search.clear();
+                      _submit('');
+                    },
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,14 +105,21 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
                 .toSet()
                 .toList()
               ..sort();
-            final services = _selectedCategory == null
-                ? all
-                : all.where((s) => s.category == _selectedCategory).toList();
-            final headerCount = categories.isEmpty ? 0 : 1;
+            final services = all.where((s) {
+              if (_selectedCategory != null &&
+                  s.category != _selectedCategory) {
+                return false;
+              }
+              return _query.isEmpty ||
+                  s.title.toLowerCase().contains(_query) ||
+                  s.description.toLowerCase().contains(_query);
+            }).toList();
+            final headerCount = categories.isEmpty ? 1 : 2;
             return ListView.builder(
               padding: const EdgeInsets.all(16),
-              itemCount: services.length + headerCount,
+              itemCount: headerCount + (services.isEmpty ? 1 : services.length),
               itemBuilder: (context, index) {
+                if (index == 0) return _searchField();
                 if (index < headerCount) {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 12),
@@ -81,6 +138,10 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
                       ],
                     ),
                   );
+                }
+                if (services.isEmpty) {
+                  return const Center(
+                      child: Text('No matching services. Try another search.'));
                 }
                 final service = services[index - headerCount];
                 return Card(
