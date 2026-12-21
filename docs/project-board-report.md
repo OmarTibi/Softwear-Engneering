@@ -5,6 +5,10 @@
 **Project Board:** [Bookin Project Board](https://github.com/users/OmarTibi/projects/1)  
 **Milestone:** [Sprint 1 — Foundation & Account Access](https://github.com/OmarTibi/Softwear-Engneering/milestone/1)
 
+## Later updates
+
+Sprint 2 closed issues #7–12. [US-04](us-04-recovery.md) closed separately after Sprint 2. The original figures below describe Sprint 1.
+
 ## 1. Board inventory
 
 The board/report baseline contains 22 GitHub issues:
@@ -27,7 +31,7 @@ The board/report baseline contains 22 GitHub issues:
 | [#4](https://github.com/OmarTibi/Softwear-Engneering/issues/4) | US-03 — Sign Out | Closed |
 | [#5](https://github.com/OmarTibi/Softwear-Engneering/issues/5) | EN-02 — Initial GitHub Actions CI Workflow | Closed before this closeout |
 
-The five selected items represent 12 story points. Issues #6–#22 (US-04–US-20) remain open as the 17-story product backlog. No backlog story was closed or pulled into Sprint 1.
+The five selected items represent 12 story points. At Sprint 1 closeout, issues #6–#22 (US-04–US-20) remained open as the 17-story product backlog. No backlog story was closed or pulled into Sprint 1.
 
 ## 3. Repository and CI evidence
 

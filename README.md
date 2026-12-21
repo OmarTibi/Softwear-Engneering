@@ -18,7 +18,10 @@ Not in Sprint 1: password reset (US-04), listings, search, reservations, provide
 [Issue #6](https://github.com/OmarTibi/Softwear-Engneering/issues/6) was temporarily
 deferred from Sprint 1 and stayed in the backlog throughout Sprint 2. The team
 implemented the request flow after Sprint 2. Both closed sprint records retain
-their original scope.
+their original scope. [PR #37](https://github.com/OmarTibi/Softwear-Engneering/pull/37) closed issue #6.
+[Run #63](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/50848682212) passed on main.
+The updated [planning record](docs/Bookin_Sprint2_Planning.docx) and
+[work report](docs/Bookin_Sprint2_Work_Report.docx) document US-04 separately.
 
 Open **Sign in → Forgot password?**, enter the registered email and choose
 **Send reset instructions**. Bookin reuses the email entered on the sign-in
@@ -112,6 +115,8 @@ Screenshots: [Guest listings](docs/sprint-2-listings.png) · [Tour details](docs
 ## Screen map
 
 ```
+Sign in ──> Forgot password? ──> Request confirmation
+Recovery link ──> New password ──> Sign out ──> Sign in
 Welcome or signed-in home ──> Browse services ──> Service details
 Welcome ──> Create account ──(success)──> Signed-in placeholder ──(Sign out)──> Welcome
    │               ▲  │

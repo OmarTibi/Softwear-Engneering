@@ -39,4 +39,4 @@ This feedback records the owner's confirmation. No individual GitHub approvals w
 
 Search and price and rating filters shipped ahead of the proposal schedule. Exclude those three completed stories from Sprint 3 planning. Reconsider favorites ([US-18](https://github.com/OmarTibi/Softwear-Engneering/issues/20)) with the remaining backlog before selecting the next goal.
 
-This review updates the pending decisions in the earlier planning and work reports. See the [Sprint 2 retrospective](sprint-2-retrospective.md) for process improvements.
+After Sprint 2 closed, [US-04](us-04-recovery.md) moved from the backlog to completed through PR #37. Sprint 1 had temporarily deferred it. The six-story milestone and both sprint totals remain unchanged. See the [Sprint 2 retrospective](sprint-2-retrospective.md) for process improvements.

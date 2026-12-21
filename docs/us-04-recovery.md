@@ -5,6 +5,15 @@
 US-04 was temporarily deferred from Sprint 1 and remained in the backlog
 during Sprint 2. Implementation followed Sprint 2 closeout.
 
+## Integration evidence
+
+[PR #37](https://github.com/OmarTibi/Softwear-Engneering/pull/37) closed issue #6 as completed after Sprint 2.
+The [branch run](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/50847178371) and
+[PR run](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/50847288723) passed.
+[Run #63](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/50848682212) passed lint, tests with coverage
+and the Android debug build on main at `6fc6e7a`. The local figures below
+include US-04 and are separate from the Sprint 2 results.
+
 ## Acceptance result
 
 The published criterion requires confirmation after an accepted request.
