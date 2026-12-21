@@ -69,8 +69,19 @@ The filter works together with search, category and price range.
 
 [Planning](docs/Bookin_Sprint2_Planning.docx) · [Work report](docs/Bookin_Sprint2_Work_Report.docx) · [Sprint review](docs/sprint-2-review.md) · [Retrospective](docs/sprint-2-retrospective.md)
 
-[Run #48](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/50704360509)
-passed lint, tests and the Android debug build on main after PR #32.
+### Sprint 2 evidence
+
+[Run #54](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/50709733693)
+passed formatting, analysis, the 70% coverage gate and the Android debug build
+on `main` at `4b6a825` after PR #34. The earlier
+[feature run #48](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/50704360509)
+passed after PR #32. A clean local test of that feature revision passed
+44 tests with 90.96% line coverage (503/553).
+
+The [closed milestone](https://github.com/OmarTibi/Softwear-Engneering/milestone/2?closed=1)
+tracks all six delivered stories. The project owner accepted the existing offer cards.
+
+Screenshots: [Guest listings](docs/sprint-2-listings.png) · [Tour details](docs/sprint-2-details.png) · [Closed issues](docs/sprint-2-milestone.png) · [CI results](docs/sprint-2-ci.png)
 
 ## Screen map
 
