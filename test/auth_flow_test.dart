@@ -39,6 +39,54 @@ Future<void> fillRegistration(
 }
 
 void main() {
+  group('US-04 password reset', () {
+    testWidgets('uses the sign-in email and stays signed out', (tester) async {
+      final repo = FakeAuthRepository();
+      repo.addAccount('guest@example.com', 'password', AccountType.customer);
+      await pumpApp(tester, repo);
+      await openSignIn(tester);
+      await tester.enterText(
+          find.byKey(const Key('login_email')), ' guest@example.com ');
+      await tester.tap(find.text('Forgot password?'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send reset instructions'));
+      await tester.pumpAndSettle();
+      expect(repo.resetRequests, ['guest@example.com']);
+      expect(find.textContaining('Request received.'), findsOneWidget);
+      expect(repo.currentUser, isNull);
+      await tester.tap(find.text('Back to sign in'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('login_submit')), findsOneWidget);
+    });
+
+    testWidgets(
+        'rejects invalid input and supports retry without disclosing accounts',
+        (tester) async {
+      final repo = FakeAuthRepository()..failReset = true;
+      await pumpApp(tester, repo);
+      await openSignIn(tester);
+      await tester.tap(find.text('Forgot password?'));
+      await tester.pumpAndSettle();
+      final send = find.text('Send reset instructions');
+      for (final email in ['', 'broken']) {
+        await tester.enterText(find.byType(TextFormField), email);
+        await tester.tap(send);
+        await tester.pumpAndSettle();
+        expect(repo.resetRequests, isEmpty);
+      }
+      await tester.enterText(find.byType(TextFormField), 'unknown@example.com');
+      await tester.tap(send);
+      await tester.pumpAndSettle();
+      expect(find.text('Please try again later.'), findsOneWidget);
+      expect(find.textContaining('Request received.'), findsNothing);
+      repo.failReset = false;
+      await tester.tap(send);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Request received.'), findsOneWidget);
+      expect(repo.resetRequests, hasLength(2));
+    });
+  });
+
   group('Signed-out visitor', () {
     testWidgets('sees the welcome screen and no protected content',
         (WidgetTester tester) async {

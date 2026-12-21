@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as supa;
 
 import 'account_type.dart';
@@ -93,6 +94,29 @@ class SupabaseAuthRepository implements AuthRepository {
       throw AuthFailure(_friendlyMessage(error.message));
     } on AuthFailure {
       rethrow;
+    } catch (_) {
+      throw const AuthFailure(
+        'Could not reach the server. Check your connection and try again.',
+      );
+    }
+  }
+
+  @override
+  Future<void> requestPasswordReset(String email) async {
+    try {
+      await _client.auth.resetPasswordForEmail(email.trim(),
+          redirectTo: kIsWeb ? '${Uri.base.origin}/' : null);
+    } on supa.AuthException catch (error) {
+      if (error.statusCode == '429' ||
+          error.code == 'over_email_send_rate_limit' ||
+          error.code == 'over_request_rate_limit') {
+        throw const AuthFailure(
+          'Too many requests. No new email was sent. Wait before trying again.',
+        );
+      }
+      throw const AuthFailure(
+        'Could not request a reset. Please try again later.',
+      );
     } catch (_) {
       throw const AuthFailure(
         'Could not reach the server. Check your connection and try again.',

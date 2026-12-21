@@ -22,6 +22,15 @@ class FakeAuthRepository implements AuthRepository {
   final Map<String, _Account> _accounts = <String, _Account>{};
   AppUser? _user;
 
+  final List<String> resetRequests = <String>[];
+  bool failReset = false;
+
+  @override
+  Future<void> requestPasswordReset(String email) async {
+    resetRequests.add(email);
+    if (failReset) throw const AuthFailure('Please try again later.');
+  }
+
   /// Emails passed to [signUp], in order, for assertions.
   final List<String> signUpEmails = <String>[];
 

@@ -5,6 +5,7 @@ import '../auth/auth_repository.dart';
 import '../auth/validators.dart';
 import '../widgets/auth_layout.dart';
 import 'register_screen.dart';
+import 'reset_password_screen.dart';
 
 /// US-02: sign in with email and password.
 class LoginScreen extends StatefulWidget {
@@ -113,6 +114,22 @@ class _LoginScreenState extends State<LoginScreen> {
                     });
                   },
                 ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: _submitting
+                    ? null
+                    : () {
+                        Navigator.of(context).push(MaterialPageRoute<void>(
+                          builder: (_) => ResetPasswordScreen(
+                            repository: widget.authRepository,
+                            email: _emailController.text,
+                          ),
+                        ));
+                      },
+                child: const Text('Forgot password?'),
               ),
             ),
             if (_errorMessage != null) ...<Widget>[
