@@ -78,6 +78,8 @@ Small and independently verifiable session-ending behavior.
 
 ## [US-04 — Reset Password](https://github.com/OmarTibi/Softwear-Engneering/issues/6)
 
+**Closed** via [PR #37](https://github.com/OmarTibi/Softwear-Engneering/pull/37) after Sprint 2.
+
 **Delivery history** — Temporarily deferred from [Sprint 1](sprint-1-plan.md)
 and retained in the backlog during [Sprint 2](sprint-2-review.md). The
 [request and confirmation flow](../README.md#password-reset-request-us-04)
