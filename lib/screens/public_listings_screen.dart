@@ -18,6 +18,37 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
   String? _selectedCategory;
   PriceFilter? _price;
 
+  double? _minRating;
+
+  Widget _ratingFilter() {
+    return PopupMenuButton<double>(
+      tooltip: 'Filter by rating',
+      onSelected: (value) {
+        setState(() {
+          _minRating = value == 0 ? null : value;
+        });
+      },
+      itemBuilder: (context) => const [
+        PopupMenuItem(value: 0.0, child: Text('All ratings')),
+        PopupMenuItem(value: 3.0, child: Text('3.0 ★ & above')),
+        PopupMenuItem(value: 4.0, child: Text('4.0 ★ & above')),
+        PopupMenuItem(value: 4.5, child: Text('4.5 ★ & above')),
+        PopupMenuItem(value: 4.7, child: Text('4.7 ★ & above')),
+        PopupMenuItem(value: 5.0, child: Text('5.0 ★')),
+      ],
+      child: Chip(
+        avatar: const Icon(
+          Icons.star_rounded,
+          color: Colors.amber,
+          size: 20,
+        ),
+        label: Text(
+          _minRating == null ? 'Rating' : '${_minRating!.toStringAsFixed(1)}+',
+        ),
+      ),
+    );
+  }
+
   Future<void> _editPrice(List<String> currencies) async {
     final result = await showDialog<PriceFilter>(
       context: context,
@@ -126,6 +157,10 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
               ..sort();
             final services = all.where((s) {
               if (_price != null && !_price!.matches(s)) return false;
+              if (_minRating != null &&
+                  (s.rating == null || s.rating! < _minRating!)) {
+                return false;
+              }
               if (_selectedCategory != null &&
                   s.category != _selectedCategory) {
                 return false;
@@ -134,8 +169,7 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
                   s.title.toLowerCase().contains(_query) ||
                   s.description.toLowerCase().contains(_query);
             }).toList();
-            final headerCount =
-                categories.isEmpty && currencies.isEmpty ? 1 : 2;
+            const headerCount = 2;
             return ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: headerCount + (services.isEmpty ? 1 : services.length),
@@ -148,6 +182,7 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
                       spacing: 8,
                       runSpacing: 4,
                       children: [
+                        _ratingFilter(),
                         if (currencies.isNotEmpty)
                           InputChip(
                             avatar: const Icon(Icons.tune, size: 18),
@@ -173,9 +208,14 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
                 }
                 if (services.isEmpty) {
                   return Center(
-                      child: Text(_price == null
-                          ? 'No matching services. Try another search.'
-                          : 'No matching services. Try another price range.'));
+                    child: Text(
+                      _minRating != null
+                          ? 'No matching services. Try another rating.'
+                          : _price != null
+                              ? 'No matching services. Try another price range.'
+                              : 'No matching services. Try another search.',
+                    ),
+                  );
                 }
                 final service = services[index - headerCount];
                 return Card(
@@ -185,6 +225,21 @@ class _PublicListingsScreenState extends State<PublicListingsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(service.title),
+                          if (service.rating != null)
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.star_rounded,
+                                  color: Colors.amber,
+                                  size: 18,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  '${service.rating!.toStringAsFixed(1)} / 5',
+                                  style: Theme.of(context).textTheme.labelLarge,
+                                ),
+                              ],
+                            ),
                           if (service.price != null && service.currency != null)
                             Text(
                                 '${service.currency} ${service.price!.toStringAsFixed(2)}',
