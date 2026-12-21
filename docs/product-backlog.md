@@ -78,6 +78,11 @@ Small and independently verifiable session-ending behavior.
 
 ## [US-04 — Reset Password](https://github.com/OmarTibi/Softwear-Engneering/issues/6)
 
+**Delivery history** — Temporarily deferred from [Sprint 1](sprint-1-plan.md)
+and retained in the backlog during [Sprint 2](sprint-2-review.md). The
+[request and confirmation flow](../README.md#password-reset-request-us-04)
+was implemented after Sprint 2. Live email delivery still needs verification.
+
 ### User Story
 
 As a user, I want to reset my password so that I can regain access if I forget it.

@@ -101,6 +101,16 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<void> requestPasswordReset(String email) async {
+    try {
+      await _client.auth.resetPasswordForEmail(email.trim());
+    } catch (_) {
+      throw const AuthFailure(
+          'Could not request a reset. Please try again later.');
+    }
+  }
+
+  @override
   Future<void> signOut() async {
     try {
       await _client.auth.signOut();

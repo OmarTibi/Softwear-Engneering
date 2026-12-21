@@ -34,6 +34,8 @@ abstract class AuthRepository {
   /// Signs in. Throws [AuthFailure] with a readable message on error.
   Future<AppUser> signIn({required String email, required String password});
 
+  Future<void> requestPasswordReset(String email);
+
   /// Ends the session.
   Future<void> signOut();
 }

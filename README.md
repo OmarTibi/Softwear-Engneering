@@ -13,6 +13,25 @@ Sprint 1 was administratively closed on **11 December 2026** at the Product Owne
 
 Not in Sprint 1: password reset (US-04), listings, search, reservations, provider tools, favorites, notifications.
 
+## Password reset request (US-04)
+
+[Issue #6](https://github.com/OmarTibi/Softwear-Engneering/issues/6) was temporarily
+deferred from Sprint 1 and stayed in the backlog throughout Sprint 2. The team
+implemented the request flow after Sprint 2. Both closed sprint records retain
+their original scope.
+
+Open **Sign in → Forgot password?**, enter the registered email and choose
+**Send reset instructions**. Bookin reuses the email entered on the sign-in
+screen. After Supabase accepts the request, a neutral confirmation appears.
+The user stays signed out and can return to sign-in. Invalid addresses are
+blocked locally. Failed requests allow retry.
+
+The acceptance check covers requesting instructions and seeing confirmation.
+The widget tests in `test/auth_flow_test.dart` use a fake repository. To verify
+delivery separately, use an authorized test inbox and check the Supabase
+recovery redirect configuration. Opening the link and choosing a new password
+in Bookin require a separate recovery screen.
+
 ## Sprint 2 · Browse services (US-05)
 
 Apply [the listings migration](supabase/migrations/20261217000100_public_listings.sql)
