@@ -9,6 +9,91 @@ import 'package:flutter_test/flutter_test.dart';
 import 'helpers/fake_auth_repository.dart';
 
 void main() {
+  testWidgets('rating filter shows matching listings only', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: WelcomeScreen(
+        authRepository: FakeAuthRepository(),
+        loadListings: () async => const [
+          PublicListing('Tour', '', rating: 4.8),
+          PublicListing('Studio', '', rating: 4.6),
+          PublicListing('Workshop', '', rating: 4.7),
+          PublicListing('Unrated', ''),
+        ],
+      ),
+    ));
+
+    await tester.tap(find.text('Browse services'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Rating'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('4.7 ★ & above'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tour'), findsOneWidget);
+    expect(find.text('Workshop'), findsOneWidget);
+    expect(find.text('Studio'), findsNothing);
+    expect(find.text('Unrated'), findsNothing);
+  });
+
+  testWidgets('rating filter displays empty state', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: WelcomeScreen(
+        authRepository: FakeAuthRepository(),
+        loadListings: () async => const [
+          PublicListing('Tour', '', rating: 4.8),
+          PublicListing('Studio', '', rating: 4.6),
+        ],
+      ),
+    ));
+
+    await tester.tap(find.text('Browse services'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Rating'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('5.0 ★'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('No matching services'), findsOneWidget);
+    expect(find.byType(ListTile), findsNothing);
+  });
+
+  testWidgets('clearing rating filter restores listings', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: WelcomeScreen(
+        authRepository: FakeAuthRepository(),
+        loadListings: () async => const [
+          PublicListing('Tour', '', rating: 4.8),
+          PublicListing('Studio', '', rating: 4.6),
+          PublicListing('Unrated', ''),
+        ],
+      ),
+    ));
+
+    await tester.tap(find.text('Browse services'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Rating'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('4.7 ★ & above'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ListTile), findsOneWidget);
+
+    await tester.tap(find.text('4.7+'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('All ratings'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ListTile), findsNWidgets(3));
+    expect(find.text('Unrated'), findsOneWidget);
+  });
+
   test('price bounds are inclusive, currency-specific and optional', () {
     const range = PriceFilter('USD', 0, 25.50);
     PublicListing item(num? price, [String currency = 'USD']) =>
