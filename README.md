@@ -9,7 +9,7 @@ Sprint 1 was administratively closed on **11 December 2026** at the Product Owne
 | US-01 Create account | Registration as **Customer** or **Provider**, validation, duplicate-email handling, linked `profiles` row |
 | US-02 Sign in | Email + password sign-in, clear errors, session restore, account type shown on the placeholder screen |
 | US-03 Sign out | Sign Out button ends the session and returns to the welcome screen |
-| EN-02 CI | `.github/workflows/flutter-ci.yml` (lint, test, build). [Verified in latest successful run #30](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48676162637) |
+| EN-02 CI | `.github/workflows/flutter-ci.yml` (lint, test, build). [Verified in Sprint 1 run #30](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48676162637) |
 
 Not in Sprint 1: password reset (US-04), listings, search, reservations, provider tools, favorites, notifications.
 
@@ -59,6 +59,18 @@ should show only the walking tour. USD 30–50 should show no results.
 The filter uses the chosen currency without conversion and hides unpriced
 services while active. Clear it with the × to keep your search and category.
 This uses the US-06 price fields and requires no new migration.
+
+## Sprint 2 · Filter listings by rating (US-10)
+
+In **Browse services**, select **Rating** and choose a minimum rating.
+A listing at the minimum qualifies. Lower and unrated listings are hidden
+while the filter is active. Clear the rating filter to include them again.
+The filter works together with search, category and price range.
+
+[Planning](docs/Bookin_Sprint2_Planning.docx) · [Work report](docs/Bookin_Sprint2_Work_Report.docx) · [Review and test evidence](docs/sprint-2-review.md)
+
+[Run #48](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/50704360509)
+passed lint, tests and the Android debug build on main after PR #32.
 
 ## Screen map
 
@@ -178,7 +190,7 @@ Project target: at least 70% coverage (Proposal, Section 9).
 
 The workflow requires no custom GitHub Actions secrets. Tests use an in-memory auth repository and the debug build compiles without connecting to Supabase. Keep local Supabase settings in the ignored `env.json`.
 
-[Latest successful run #30](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48676162637) on `main` passed all three jobs, including **32 tests** and **89.1% line coverage (254 of 285 lines)**. It ran after [PR #26](https://github.com/OmarTibi/Softwear-Engneering/pull/26) merged. Earlier evidence includes [Run #20](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48667809830) and [PR Run #19](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48665777740). See the [updated CI evidence](docs/flutter-ci-run-2.md) and the saved [initial GitHub Actions screenshot](docs/flutter-ci-run-2.png). Run #30 is historical evidence; no CI run was started during closeout.
+[Sprint 1 run #30](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48676162637) on `main` passed all three jobs, including **32 tests** and **89.1% line coverage (254 of 285 lines)**. It ran after [PR #26](https://github.com/OmarTibi/Softwear-Engneering/pull/26) merged. Earlier evidence includes [Run #20](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48667809830) and [PR Run #19](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/48665777740). See the [updated CI evidence](docs/flutter-ci-run-2.md) and the saved [initial GitHub Actions screenshot](docs/flutter-ci-run-2.png). Run #30 is historical evidence; no CI run was started during closeout.
 
 ## Release note
 
