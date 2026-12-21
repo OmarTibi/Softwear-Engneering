@@ -1,8 +1,10 @@
-# Sprint 2 review and retrospective
+# Bookin Sprint 2 Review
+
+**Goal achieved.** Guests can find published services without signing in, compare options by price and rating, and open details without losing their filters.
 
 [Milestone](https://github.com/OmarTibi/Softwear-Engneering/milestone/2) · [Board](https://github.com/users/OmarTibi/projects/1) · [CI run #48](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/50704360509)
 
-The milestone was reconstructed after implementation. All six issues are closed and marked Done on the shared board, which still carries the Sprint 1 title. The planning document records delivered scope. Original estimates and Sprint 2 velocity are unconfirmed.
+The milestone was reconstructed after implementation. All six issues are closed and marked Done on Bookin – Project Board. The project owner confirmed milestone closure. The planning document records delivered scope. Original estimates and Sprint 2 velocity are unconfirmed.
 
 ## Delivery record
 
@@ -27,16 +29,14 @@ The UI observations cover guest browsing. They do not independently establish da
 
 On a clean export of main at `3640b7e`, formatting checked 25 files without changes. `flutter analyze --no-fatal-infos` passed with 15 informational findings. `flutter test --coverage` passed 44 tests. Local line coverage was 503/553 (90.96%). The hosted run passed its 70% gate and built the Android debug APK.
 
-## Review decisions still needed
+## Feedback and decisions
 
-- A teammate should record who reviewed PRs #27–32, when, and any follow-up findings. No GitHub approvals were recorded at the time of review.
-- The Product Owner should demo the flow and record acceptance or specific changes. Cards in [the listings screen](../lib/screens/public_listings_screen.dart) show title, description and available price and rating. Photos open with details. Confirm whether this satisfies the proposal's offer cards.
-- Record actual contributors, feedback and any carryover during the review.
+The project owner reported team agreement on the delivered work and explicitly accepted the existing offer cards. Each [card](../lib/screens/public_listings_screen.dart) shows the service name and description, with price and rating when available. Selecting it opens the details and photos. No card redesign carries over to Sprint 3.
 
-## Retrospective agenda
+This feedback records the owner's confirmation. No individual GitHub approvals were recorded for PRs #27–32 at review time.
 
-The combined filters worked together. Missing original estimates and review records made closeout harder. Discuss estimating before development and requesting review before merge. Record the team's chosen action, owner and follow-up date after the meeting.
+## Backlog impact
 
-## Approval status
+Search and price and rating filters shipped ahead of the proposal schedule. Exclude those three completed stories from Sprint 3 planning. Reconsider favorites ([US-18](https://github.com/OmarTibi/Softwear-Engneering/issues/20)) with the remaining backlog before selecting the next goal.
 
-Team review and product acceptance remain pending.
+This review updates the pending decisions in the earlier planning and work reports. See the [Sprint 2 retrospective](sprint-2-retrospective.md) for process improvements.

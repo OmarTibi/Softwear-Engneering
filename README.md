@@ -67,7 +67,7 @@ A listing at the minimum qualifies. Lower and unrated listings are hidden
 while the filter is active. Clear the rating filter to include them again.
 The filter works together with search, category and price range.
 
-[Planning](docs/Bookin_Sprint2_Planning.docx) · [Work report](docs/Bookin_Sprint2_Work_Report.docx) · [Review and test evidence](docs/sprint-2-review.md)
+[Planning](docs/Bookin_Sprint2_Planning.docx) · [Work report](docs/Bookin_Sprint2_Work_Report.docx) · [Sprint review](docs/sprint-2-review.md) · [Retrospective](docs/sprint-2-retrospective.md)
 
 [Run #48](https://github.com/OmarTibi/Softwear-Engneering/actions/runs/50704360509)
 passed lint, tests and the Android debug build on main after PR #32.
