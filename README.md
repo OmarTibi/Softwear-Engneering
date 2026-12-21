@@ -26,11 +26,18 @@ screen. After Supabase accepts the request, a neutral confirmation appears.
 The user stays signed out and can return to sign-in. Invalid addresses are
 blocked locally. Failed requests allow retry.
 
-The acceptance check covers requesting instructions and seeing confirmation.
-The widget tests in `test/auth_flow_test.dart` use a fake repository. To verify
-delivery separately, use an authorized test inbox and check the Supabase
-recovery redirect configuration. Opening the link and choosing a new password
-in Bookin require a separate recovery screen.
+For the local web recovery test, add `http://localhost:53928/` to Supabase
+Authentication → URL Configuration → Redirect URLs. Run Flutter with
+`--web-port=53928` and the normal environment file. Open that exact origin.
+Request a fresh link and open it in the same browser profile on this computer.
+The PKCE verifier stays in that browser. A missing verifier or expired link
+requires a new request. Never share the link or put it in test logs.
+
+After the recovery code exchange, enter and confirm a new password, choose
+**Update password**, then **Sign out** and sign in with the new password.
+The live request returned HTTP 200, the app displayed confirmation and the
+tester confirmed email delivery. See the [US-04 verification record](docs/us-04-recovery.md)
+for the remaining live password change and sign-in checks.
 
 ## Sprint 2 · Browse services (US-05)
 

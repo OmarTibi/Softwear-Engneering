@@ -81,7 +81,9 @@ Small and independently verifiable session-ending behavior.
 **Delivery history** — Temporarily deferred from [Sprint 1](sprint-1-plan.md)
 and retained in the backlog during [Sprint 2](sprint-2-review.md). The
 [request and confirmation flow](../README.md#password-reset-request-us-04)
-was implemented after Sprint 2. Live email delivery still needs verification.
+was implemented after Sprint 2. The request met the acceptance criterion
+below, and the tester confirmed email delivery. See the
+[verification record](us-04-recovery.md) for the separate recovery checks.
 
 ### User Story
 

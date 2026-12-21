@@ -49,7 +49,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               Semantics(
                   liveRegion: true,
                   child: const Text(
-                      'Request received. If this email is registered, check your inbox for reset instructions.'))
+                      'Request received. If this email is registered, open only the newest message in this browser. Expand the email thread and use the link once.'))
             else ...[
               const Text('Enter the email you used to create your account.'),
               const SizedBox(height: 16),
